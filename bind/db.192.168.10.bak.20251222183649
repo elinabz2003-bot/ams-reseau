@@ -1,0 +1,9 @@
+$TTL	1h
+@	IN	SOA	box.client.lan. adlin.client.lan. (
+			2025093001	; Serial
+			3h		; Refresh
+			1h		; Retry
+			1w		; Expire
+			1h )		; Negative Cache TTL
+	IN NS box.client.lan.
+1	IN PTR box.client.lan.

@@ -1,0 +1,21 @@
+options {
+	directory "/var/cache/bind";
+
+	recursion yes;
+	allow-query { any; };
+	allow-recursion { 127.0.0.1; 192.168.10.0/24; };
+
+	listen-on { 127.0.0.1; 192.168.10.1; };
+	listen-on-v6 { none; };
+	forwarders {
+		8.8.8.8;
+	        1.1.1.1;
+	 };
+
+	//========================================================================
+	// If BIND logs error messages about the root key being expired,
+	// you will need to update your keys.  See https://www.isc.org/bind-keys
+	//========================================================================
+	dnssec-validation auto;
+
+};

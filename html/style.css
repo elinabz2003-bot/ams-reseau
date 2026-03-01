@@ -1,0 +1,456 @@
+/* =========================
+   Reset léger + base
+   ========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #e0ecff 0, #f5f7fb 40%, #eef1f7 100%);
+    color: #0f172a;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   Layout général
+   ========================= */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(15, 23, 42, 0.92);
+    color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.4);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+}
+
+.topnav a {
+    margin-left: 20px;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #cbd5f5;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+    background: rgba(148, 163, 233, 0.18);
+    color: #e5e7ff;
+}
+
+.topnav a.active {
+    background: #4f46e5;
+    color: #eef2ff;
+}
+
+.main {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 24px auto 40px;
+    padding: 0 16px 32px;
+}
+
+.page-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #6b7280;
+    font-size: 0.98rem;
+}
+
+/* =========================
+   Sections pliables
+   ========================= */
+
+.section-card {
+    margin-bottom: 20px;
+}
+
+.section-toggle {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #1d3366;
+    color: #e5e7eb;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35);
+    transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.section-toggle:hover {
+    background: #17264a;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.4);
+}
+
+.section-toggle.collapsed .section-arrow {
+    transform: rotate(-90deg);
+}
+
+.section-toggle-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.section-desc {
+    font-size: 0.82rem;
+    color: #c7d2fe;
+}
+
+.section-arrow {
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.section-content {
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+   Cartes & contenu
+   ========================= */
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 18px 22px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e5e7eb;
+}
+
+.card h1,
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-intro {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   Alertes & messages
+   ========================= */
+
+.alert {
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.alert ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* =========================
+   Formulaires
+   ========================= */
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    font-size: 0.92rem;
+    background: #f8fafc;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    border-color: #4f46e5;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.help-text {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* IP group */
+
+.ip-input-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ip-prefix {
+    padding: 6px 8px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+/* Boutons */
+
+.btn-primary {
+    border: none;
+    outline: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+    transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+/* Champs radio */
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.radio-group label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Fieldsets */
+
+.fieldset {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px 12px 12px;
+}
+
+.fieldset legend {
+    padding: 0 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+/* Statut service */
+
+.status-line {
+    margin: 4px 0 10px;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.status-badge.on {
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-badge.off {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* =========================
+   Page d’accueil (index.php)
+   ========================= */
+
+.home-wrapper {
+    margin-top: 20px;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.home-card {
+    display: block;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 14px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    border: 1px solid #e5e7eb;
+    transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s;
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.2);
+    background: #f9fafb;
+}
+
+.home-icon {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.home-card h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+}
+
+.home-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #6b7280;
+}
+
+/* =========================
+   DNS / autres pages (générique)
+   ========================= */
+
+.container-simple {
+    max-width: 980px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+}
+
+.dns-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 16px 22px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e5e7eb;
+}
+
+/* =========================
+   Responsif
+   ========================= */
+
+@media (max-width: 640px) {
+    .topbar {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .topnav a {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+
+    .card {
+        padding: 16px 14px 18px;
+    }
+
+    .section-toggle {
+        padding: 10px 12px;
+    }
+}

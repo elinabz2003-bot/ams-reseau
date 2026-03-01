@@ -1,0 +1,12 @@
+$TTL 1h
+@   IN  SOA box.theclient.lan. admin.theclient.lan. (
+        2026010114 ; serial
+        3h      ; refresh
+        1h      ; retry
+        1w      ; expire
+        1h )    ; minimum
+
+@       IN  NS  box.theclient.lan.
+box     IN  A   192.168.10.1
+clientbox IN A  192.168.10.1
+www     IN  CNAME box

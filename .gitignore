@@ -1,0 +1,10 @@
+# Fichiers sensibles
+.env
+html/config.php
+
+# Fichiers backup
+*.bak
+*.log
+
+# Système
+.DS_Store
